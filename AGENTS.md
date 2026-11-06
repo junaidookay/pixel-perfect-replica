@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Convenience center snapshots
+- Keep this camera frontend backend-free until the user explicitly requests connecting their own services; never enable Lovable Cloud.
+- Keep camera sample data and timezone-aware opening-hours rules reusable in `src/lib/convenience-centers.ts`, with repeated image cards in `src/components/camera-card.tsx`.
