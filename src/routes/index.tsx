@@ -127,7 +127,7 @@ function Index() {
               <p className="mt-1 text-xs text-muted-foreground">
                 {status.isOpen
                   ? `Open until ${status.closingTime}`
-                  : `Opens ${status.weekday === "Saturday" || status.weekday === "Sunday" ? "Monday" : status.weekday === "Friday" && now.getUTCHours() >= 23 ? "Monday" : "tomorrow"} at 7:30 AM`}
+                  : `Opens ${status.nextOpeningDay === status.weekday ? "today" : status.nextOpeningDay} at 7:30 AM`}
               </p>
             </div>
             <Badge

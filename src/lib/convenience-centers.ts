@@ -20,7 +20,7 @@ export interface CenterOperatingStatus {
   localTime: string;
   weekday: string;
   closingTime: string;
-  reopeningTime: string;
+  nextOpeningDay: string;
 }
 
 export function getCenterOperatingStatus(date: Date): CenterOperatingStatus {
@@ -39,7 +39,17 @@ export function getCenterOperatingStatus(date: Date): CenterOperatingStatus {
   const hour = Number(timeParts.find((part) => part.type === "hour")?.value ?? "0");
   const minute = Number(timeParts.find((part) => part.type === "minute")?.value ?? "0");
   const minuteOfDay = hour * 60 + minute;
+  const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const weekdayIndex = weekdays.indexOf(weekday);
   const isOpen = weekday !== "Sunday" && minuteOfDay >= OPEN_MINUTE && minuteOfDay < CLOSE_MINUTE;
+  const daysUntilOpen =
+    weekday === "Sunday"
+      ? 1
+      : weekday === "Saturday" && minuteOfDay >= CLOSE_MINUTE
+        ? 2
+        : minuteOfDay < OPEN_MINUTE
+          ? 0
+          : 1;
 
   const shortTimeFormatter = new Intl.DateTimeFormat("en-US", {
     hour: "numeric",
@@ -52,9 +62,7 @@ export function getCenterOperatingStatus(date: Date): CenterOperatingStatus {
     localTime: shortTimeFormatter.format(date),
     weekday,
     closingTime: shortTimeFormatter.format(new Date(date.getTime() + 1000 * 60 * (CLOSE_MINUTE - minuteOfDay))),
-    reopeningTime: shortTimeFormatter.format(
-      new Date(date.getTime() + 1000 * 60 * (OPEN_MINUTE - minuteOfDay)),
-    ),
+    nextOpeningDay: weekdays[(weekdayIndex + daysUntilOpen) % weekdays.length] ?? "Monday",
   };
 }
 

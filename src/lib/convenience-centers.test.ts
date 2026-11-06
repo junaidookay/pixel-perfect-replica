@@ -25,6 +25,12 @@ describe("convenience center operating hours", () => {
   it("uses Central daylight time for the opening hour in summer", () => {
     expect(getCenterOperatingStatus(new Date("2026-06-01T12:30:00.000Z")).isOpen).toBe(true);
   });
+
+  it("shows the next working day's opening after closing and throughout Sunday", () => {
+    expect(getCenterOperatingStatus(new Date("2026-11-06T23:00:00.000Z")).nextOpeningDay).toBe("Saturday");
+    expect(getCenterOperatingStatus(new Date("2026-11-07T23:00:00.000Z")).nextOpeningDay).toBe("Monday");
+    expect(getCenterOperatingStatus(new Date("2026-11-08T13:00:00.000Z")).nextOpeningDay).toBe("Monday");
+  });
 });
 
 describe("convenience center locations", () => {
