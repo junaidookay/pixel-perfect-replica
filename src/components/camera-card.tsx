@@ -51,9 +51,9 @@ function CameraImage({ camera, compact = false }: { camera: CameraLocation; comp
           width={1920}
           height={1440}
           loading="lazy"
-          className="absolute inset-0 size-full max-w-none object-cover"
+          className="absolute inset-0 h-[300%] w-[300%] max-w-none object-cover"
           style={{
-            transform: `scale(3) translate(${((1 - camera.column) * 100) / 3}%, ${((1 - camera.row) * 100) / 3}%)`,
+            transform: `translate(${(camera.column * -100) / 3}%, ${(camera.row * -100) / 3}%)`,
           }}
           onError={() => setImageUnavailable(true)}
         />

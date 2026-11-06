@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { getCenterOperatingStatus, getRelativeSampleAge } from "@/lib/convenience-centers";
+import {
+  CONVENIENCE_CENTERS,
+  getCenterOperatingStatus,
+  getRelativeSampleAge,
+} from "@/lib/convenience-centers";
 
 describe("convenience center operating hours", () => {
   it("opens at exactly 7:30 AM Central, and remains closed one second earlier", () => {
@@ -16,6 +20,26 @@ describe("convenience center operating hours", () => {
   it("remains closed on Sunday, including during weekday opening hours", () => {
     expect(getCenterOperatingStatus(new Date("2026-11-08T13:30:00.000Z")).weekday).toBe("Sunday");
     expect(getCenterOperatingStatus(new Date("2026-11-08T13:30:00.000Z")).isOpen).toBe(false);
+  });
+
+  it("uses Central daylight time for the opening hour in summer", () => {
+    expect(getCenterOperatingStatus(new Date("2026-06-01T12:30:00.000Z")).isOpen).toBe(true);
+  });
+});
+
+describe("convenience center locations", () => {
+  it("lists all nine centers in the requested order", () => {
+    expect(CONVENIENCE_CENTERS.map((center) => center.name)).toEqual([
+      "Fountain Heights",
+      "Bear Creek",
+      "MCSW - Carters Creek",
+      "MCSW - Glendale",
+      "New Hwy 7",
+      "Mt Pleasant",
+      "Shouse",
+      "Theta",
+      "Tindale",
+    ]);
   });
 });
 

@@ -6,8 +6,8 @@ export const STALE_AFTER_MINUTES = 30;
 export const CONVENIENCE_CENTERS = [
   { name: "Fountain Heights", column: 0, row: 0, sampleAgeMinutes: 7 },
   { name: "Bear Creek", column: 1, row: 0, sampleAgeMinutes: 12 },
-  { name: "MCSW – Carters Creek", column: 2, row: 0, sampleAgeMinutes: 9 },
-  { name: "MCSW – Glendale", column: 0, row: 1, sampleAgeMinutes: 38 },
+  { name: "MCSW - Carters Creek", column: 2, row: 0, sampleAgeMinutes: 9 },
+  { name: "MCSW - Glendale", column: 0, row: 1, sampleAgeMinutes: 38 },
   { name: "New Hwy 7", column: 1, row: 1, sampleAgeMinutes: 14 },
   { name: "Mt Pleasant", column: 2, row: 1, sampleAgeMinutes: 8 },
   { name: "Shouse", column: 0, row: 2, sampleAgeMinutes: 16 },
