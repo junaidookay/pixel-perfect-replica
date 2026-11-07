@@ -1,0 +1,8 @@
+name = "maury-camera-ingest"
+main = "worker.ts"
+compatibility_date = "2026-11-07"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "SNAPSHOTS"
+bucket_name = "maury-camera-snapshots"
