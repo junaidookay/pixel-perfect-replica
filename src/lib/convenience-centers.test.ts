@@ -4,7 +4,14 @@ import {
   CONVENIENCE_CENTERS,
   getCenterOperatingStatus,
   getRelativeSampleAge,
+  PAGE_REFRESH_INTERVAL_MS,
 } from "@/lib/convenience-centers";
+
+describe("snapshot refresh interval", () => {
+  it("refreshes the page every 15 minutes", () => {
+    expect(PAGE_REFRESH_INTERVAL_MS).toBe(15 * 60_000);
+  });
+});
 
 describe("convenience center operating hours", () => {
   it("opens at exactly 7:30 AM Central, and remains closed one second earlier", () => {

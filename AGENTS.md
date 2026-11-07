@@ -32,3 +32,4 @@ use the editor.
 ## Convenience center snapshots
 - Keep this camera frontend backend-free until the user explicitly requests connecting their own services; never enable Lovable Cloud.
 - Keep camera sample data and timezone-aware opening-hours rules reusable in `src/lib/convenience-centers.ts`, with repeated image cards in `src/components/camera-card.tsx`.
+- Keep the standalone Cloudflare camera receiver and its deployment guide under `cloudflare/`; the site remains independent until live image delivery is explicitly wired in.

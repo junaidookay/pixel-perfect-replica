@@ -2,6 +2,7 @@ export const BUSINESS_TIME_ZONE = "America/Chicago";
 export const OPEN_MINUTE = 7 * 60 + 30;
 export const CLOSE_MINUTE = 17 * 60;
 export const STALE_AFTER_MINUTES = 30;
+export const PAGE_REFRESH_INTERVAL_MS = 15 * 60_000;
 
 export const CONVENIENCE_CENTERS = [
   { name: "Fountain Heights", column: 0, row: 0, sampleAgeMinutes: 7 },
