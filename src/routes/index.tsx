@@ -8,6 +8,7 @@ import {
   BUSINESS_TIME_ZONE,
   CONVENIENCE_CENTERS,
   getCenterOperatingStatus,
+  PAGE_REFRESH_INTERVAL_MS,
 } from "@/lib/convenience-centers";
 
 const cameras: readonly CameraLocation[] = CONVENIENCE_CENTERS;
@@ -39,6 +40,11 @@ function Index() {
 
   useEffect(() => {
     const interval = window.setInterval(() => setCurrentTime(Date.now()), 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => window.location.reload(), PAGE_REFRESH_INTERVAL_MS);
     return () => window.clearInterval(interval);
   }, []);
 

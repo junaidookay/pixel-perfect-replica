@@ -1,0 +1,3 @@
+- [x] Add the 15-minute page refresh and clearly labeled relative sample ages to camera cards.
+- [x] Draft a standalone Cloudflare Worker for per-camera-key JPEG uploads to one latest R2 object per location.
+- [ ] Run the relevant tests and check preview/build diagnostics.
