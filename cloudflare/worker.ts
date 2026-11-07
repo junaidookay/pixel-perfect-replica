@@ -22,6 +22,8 @@ export interface Env {
   CAMERA_KEY_TINDALE?: string;
 }
 
+type CameraSecretName = Exclude<keyof Env, "SNAPSHOTS">;
+
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const CACHE_CONTROL = "public, max-age=60, must-revalidate";
 
