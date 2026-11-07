@@ -55,7 +55,7 @@ const CAMERA_CONFIG = {
   tindale: { objectKey: "snapshots/tindale.jpg", secretName: "CAMERA_KEY_TINDALE" },
 } as const satisfies Record<
   string,
-  { objectKey: string; secretName: keyof Env }
+  { objectKey: string; secretName: CameraSecretName }
 >;
 
 class UploadError extends Error {
@@ -165,6 +165,7 @@ async function extractJpeg(request: Request, body: Uint8Array): Promise<Uint8Arr
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.protocol !== "https:") return jsonResponse({ error: "HTTPS is required." }, 400);
     if (url.pathname !== "/api/upload") return jsonResponse({ error: "Not found." }, 404);
     if (request.method !== "POST") {
       return new Response("Method not allowed.", {
@@ -174,7 +175,9 @@ export default {
     }
 
     const cameraId = request.headers.get("X-Camera-Id")?.trim() ?? "";
-    if (!(cameraId in CAMERA_CONFIG)) return jsonResponse({ error: "Unknown camera." }, 404);
+    if (!Object.hasOwn(CAMERA_CONFIG, cameraId)) {
+      return jsonResponse({ error: "Unknown camera." }, 404);
+    }
 
     const camera = CAMERA_CONFIG[cameraId as keyof typeof CAMERA_CONFIG];
     const expectedKey = env[camera.secretName];

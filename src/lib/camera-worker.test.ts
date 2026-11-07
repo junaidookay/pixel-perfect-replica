@@ -72,4 +72,18 @@ describe("Cloudflare camera upload Worker", () => {
     expect(response.status).toBe(415);
     expect(stored).toHaveLength(0);
   });
+
+  it("requires HTTPS before processing camera credentials", async () => {
+    const { env, stored } = createEnv();
+    const request = new Request("http://camera.example/api/upload", {
+      method: "POST",
+      headers: { "X-Camera-Id": CAMERA_ID, "X-Camera-Key": CAMERA_KEY },
+      body: JPEG_BYTES,
+    });
+
+    const response = await worker.fetch(request, env);
+
+    expect(response.status).toBe(400);
+    expect(stored).toHaveLength(0);
+  });
 });
