@@ -12,7 +12,10 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
+  formatSnapshotTime,
   getRelativeSampleAge,
+  SHOW_DEMO_NOTICE,
+  shouldShowStaleWarning,
   STALE_AFTER_MINUTES,
   type CenterOperatingStatus,
 } from "@/lib/convenience-centers";
@@ -58,10 +61,12 @@ function CameraImage({ camera, compact = false }: { camera: CameraLocation; comp
           onError={() => setImageUnavailable(true)}
         />
       )}
-      <Badge className="absolute left-3 top-3 gap-1.5 border border-background/80 bg-background/95 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-status-demo-foreground shadow-sm">
-        <Camera className="size-3" aria-hidden="true" />
-        Demo image
-      </Badge>
+      {SHOW_DEMO_NOTICE && (
+        <Badge className="absolute left-3 top-3 gap-1.5 border border-background/80 bg-background/95 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-status-demo-foreground shadow-sm">
+          <Camera className="size-3" aria-hidden="true" />
+          Demo image
+        </Badge>
+      )}
       {!compact && (
         <div className="absolute bottom-3 right-3 grid size-9 place-items-center rounded-md border border-background/50 bg-background/90 text-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
           <Expand className="size-4" aria-hidden="true" />
@@ -72,7 +77,10 @@ function CameraImage({ camera, compact = false }: { camera: CameraLocation; comp
 }
 
 export function CameraCard({ camera, status, mountedAt, currentTime }: CameraCardProps) {
-  const age = getRelativeSampleAge(mountedAt - camera.sampleAgeMinutes * 60_000, currentTime);
+  const sampleTime = mountedAt - camera.sampleAgeMinutes * 60_000;
+  const age = getRelativeSampleAge(sampleTime, currentTime);
+  const exactTime = formatSnapshotTime(sampleTime);
+  const showStale = shouldShowStaleWarning(age.isStale, status.isOpen);
 
   return (
     <article className="group overflow-hidden rounded-lg border border-border/80 bg-card shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-border hover:shadow-md">
@@ -117,8 +125,8 @@ export function CameraCard({ camera, status, mountedAt, currentTime }: CameraCar
         </DialogContent>
       </Dialog>
 
-      <div className="flex flex-col gap-3 p-4 sm:p-[18px]">
-        <div className="flex min-h-[52px] items-start justify-between gap-2">
+      <div className="flex flex-col gap-1.5 p-4 sm:p-[18px]">
+        <div className="flex items-start justify-between gap-2">
           <h2 className="min-w-0 pt-0.5 font-display text-[17px] font-bold leading-snug text-foreground">
             {camera.name}
           </h2>
@@ -137,15 +145,19 @@ export function CameraCard({ camera, status, mountedAt, currentTime }: CameraCar
           </Badge>
         </div>
 
-        <div className="flex min-h-7 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <Camera className="size-3.5 shrink-0" aria-hidden="true" />
-            Last updated: {age.label}
+            <span>
+              Updated <span className="font-semibold text-foreground">{exactTime}</span>
+              <span aria-hidden="true"> · </span>
+              {age.label}
+            </span>
           </span>
-          {age.isStale && (
+          {showStale && (
             <Badge className="gap-1 border-transparent bg-status-stale px-1.5 py-0.5 text-[10px] text-status-stale-foreground">
               <AlertTriangle className="size-3" aria-hidden="true" />
-              Sample is 30+ min old
+              30+ min old
             </Badge>
           )}
         </div>

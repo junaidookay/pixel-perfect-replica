@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { AlertCircle, ArrowDown, Camera, Clock3, Landmark, MapPin } from "lucide-react";
+import { AlertCircle, Camera, Clock3, Landmark, MapPin } from "lucide-react";
 
 import { CameraCard, type CameraLocation } from "@/components/camera-card";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +9,7 @@ import {
   CONVENIENCE_CENTERS,
   getCenterOperatingStatus,
   PAGE_REFRESH_INTERVAL_MS,
+  SHOW_DEMO_NOTICE,
 } from "@/lib/convenience-centers";
 
 const cameras: readonly CameraLocation[] = CONVENIENCE_CENTERS;
@@ -153,6 +154,7 @@ function Index() {
           </div>
         </section>
 
+        {SHOW_DEMO_NOTICE && (
         <section aria-label="Camera demonstration notice" className="py-5 sm:py-6">
           <div className="flex items-start gap-3 border-l-[3px] border-gold bg-accent/50 px-4 py-3.5 sm:items-center">
             <AlertCircle
@@ -166,8 +168,9 @@ function Index() {
             </p>
           </div>
         </section>
+        )}
 
-        <section aria-labelledby="locations-heading" className="pb-10 pt-1 sm:pb-12">
+        <section aria-labelledby="locations-heading" className={`pb-10 sm:pb-12 ${SHOW_DEMO_NOTICE ? "pt-1" : "pt-6"}`}>
           <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 sm:mb-6">
             <div>
               <p className="mb-1 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
@@ -185,7 +188,6 @@ function Index() {
                 <Camera className="size-3.5" aria-hidden="true" />
               </span>
               9 locations
-              <ArrowDown className="ml-1 hidden size-3.5 sm:block" aria-hidden="true" />
             </div>
           </div>
 

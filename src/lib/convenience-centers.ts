@@ -3,6 +3,21 @@ export const OPEN_MINUTE = 7 * 60 + 30;
 export const CLOSE_MINUTE = 17 * 60;
 export const STALE_AFTER_MINUTES = 30;
 export const PAGE_REFRESH_INTERVAL_MS = 15 * 60_000;
+/** Set to false once real camera snapshots are connected to hide every demo notice. */
+export const SHOW_DEMO_NOTICE = true;
+
+export function formatSnapshotTime(sampleTime: number): string {
+  return `${new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: BUSINESS_TIME_ZONE,
+  }).format(new Date(sampleTime))} CT`;
+}
+
+/** Stale warnings only matter while a center is open; overnight and Sundays cameras may be idle. */
+export function shouldShowStaleWarning(isStale: boolean, isOpen: boolean): boolean {
+  return isStale && isOpen;
+}
 
 export const CONVENIENCE_CENTERS = [
   { name: "Fountain Heights", column: 0, row: 0, sampleAgeMinutes: 7 },
