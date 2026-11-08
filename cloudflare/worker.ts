@@ -139,10 +139,12 @@ async function extractJpeg(request: Request, body: Uint8Array): Promise<Uint8Arr
   if (contentType.startsWith("multipart/form-data")) {
     let form: FormData;
     try {
+      const multipartBody = new ArrayBuffer(body.byteLength);
+      new Uint8Array(multipartBody).set(body);
       const limitedRequest = new Request(request.url, {
         method: "POST",
         headers: request.headers,
-        body,
+        body: multipartBody,
       });
       form = await limitedRequest.formData();
     } catch {
