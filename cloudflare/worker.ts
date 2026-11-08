@@ -55,10 +55,7 @@ const CAMERA_CONFIG = {
   shouse: { objectKey: "snapshots/shouse.jpg", secretName: "CAMERA_KEY_SHOUSE" },
   theta: { objectKey: "snapshots/theta.jpg", secretName: "CAMERA_KEY_THETA" },
   tindale: { objectKey: "snapshots/tindale.jpg", secretName: "CAMERA_KEY_TINDALE" },
-} as const satisfies Record<
-  string,
-  { objectKey: string; secretName: CameraSecretName }
->;
+} as const satisfies Record<string, { objectKey: string; secretName: CameraSecretName }>;
 
 class UploadError extends Error {
   constructor(
@@ -142,10 +139,12 @@ async function extractJpeg(request: Request, body: Uint8Array): Promise<Uint8Arr
   if (contentType.startsWith("multipart/form-data")) {
     let form: FormData;
     try {
+      const multipartBody = new ArrayBuffer(body.byteLength);
+      new Uint8Array(multipartBody).set(body);
       const limitedRequest = new Request(request.url, {
         method: "POST",
         headers: request.headers,
-        body,
+        body: multipartBody,
       });
       form = await limitedRequest.formData();
     } catch {

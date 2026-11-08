@@ -12,17 +12,17 @@ This standalone Cloudflare Worker accepts one JPEG upload at `POST /api/upload` 
    - `X-Camera-Key`: that camera's matching secret.
 5. Configure the pilot camera to send a JPEG either as the raw request body (`Content-Type: image/jpeg`) or as a JPEG file in `multipart/form-data`. Confirm the camera's available HTTP action and header settings with the pilot before configuring the other eight.
 
-| Location | `X-Camera-Id` | Cloudflare secret name | R2 object overwritten |
-| --- | --- | --- | --- |
-| Fountain Heights | `fountain-heights` | `CAMERA_KEY_FOUNTAIN_HEIGHTS` | `snapshots/fountain-heights.jpg` |
-| Bear Creek | `bear-creek` | `CAMERA_KEY_BEAR_CREEK` | `snapshots/bear-creek.jpg` |
+| Location             | `X-Camera-Id`        | Cloudflare secret name          | R2 object overwritten              |
+| -------------------- | -------------------- | ------------------------------- | ---------------------------------- |
+| Fountain Heights     | `fountain-heights`   | `CAMERA_KEY_FOUNTAIN_HEIGHTS`   | `snapshots/fountain-heights.jpg`   |
+| Bear Creek           | `bear-creek`         | `CAMERA_KEY_BEAR_CREEK`         | `snapshots/bear-creek.jpg`         |
 | MCSW - Carters Creek | `mcsw-carters-creek` | `CAMERA_KEY_MCSW_CARTERS_CREEK` | `snapshots/mcsw-carters-creek.jpg` |
-| MCSW - Glendale | `mcsw-glendale` | `CAMERA_KEY_MCSW_GLENDALE` | `snapshots/mcsw-glendale.jpg` |
-| New Hwy 7 | `new-hwy-7` | `CAMERA_KEY_NEW_HWY_7` | `snapshots/new-hwy-7.jpg` |
-| Mt Pleasant | `mt-pleasant` | `CAMERA_KEY_MT_PLEASANT` | `snapshots/mt-pleasant.jpg` |
-| Shouse | `shouse` | `CAMERA_KEY_SHOUSE` | `snapshots/shouse.jpg` |
-| Theta | `theta` | `CAMERA_KEY_THETA` | `snapshots/theta.jpg` |
-| Tindale | `tindale` | `CAMERA_KEY_TINDALE` | `snapshots/tindale.jpg` |
+| MCSW - Glendale      | `mcsw-glendale`      | `CAMERA_KEY_MCSW_GLENDALE`      | `snapshots/mcsw-glendale.jpg`      |
+| New Hwy 7            | `new-hwy-7`          | `CAMERA_KEY_NEW_HWY_7`          | `snapshots/new-hwy-7.jpg`          |
+| Mt Pleasant          | `mt-pleasant`        | `CAMERA_KEY_MT_PLEASANT`        | `snapshots/mt-pleasant.jpg`        |
+| Shouse               | `shouse`             | `CAMERA_KEY_SHOUSE`             | `snapshots/shouse.jpg`             |
+| Theta                | `theta`              | `CAMERA_KEY_THETA`              | `snapshots/theta.jpg`              |
+| Tindale              | `tindale`            | `CAMERA_KEY_TINDALE`            | `snapshots/tindale.jpg`            |
 
 ## Request limits and responses
 
