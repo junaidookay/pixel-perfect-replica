@@ -68,3 +68,16 @@ describe("demonstration snapshot freshness", () => {
     expect(getRelativeSampleAge(0, 31 * 60_000).isStale).toBe(true);
   });
 });
+
+import { formatSnapshotTime, shouldShowStaleWarning } from "./convenience-centers";
+import { describe as d2, expect as e2, it as i2 } from "vitest";
+
+d2("snapshot timestamp rules", () => {
+  i2("formats exact time in Central Time", () => {
+    e2(formatSnapshotTime(Date.UTC(2026, 10, 9, 21, 42))).toBe("3:42 PM CT");
+  });
+  i2("hides the stale warning while centers are closed", () => {
+    e2(shouldShowStaleWarning(true, false)).toBe(false);
+    e2(shouldShowStaleWarning(true, true)).toBe(true);
+  });
+});
