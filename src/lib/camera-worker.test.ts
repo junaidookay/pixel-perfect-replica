@@ -1,7 +1,9 @@
-// @vitest-environment node
+import { webcrypto } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
 import worker, { type Env } from "../../cloudflare/worker";
+
+Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true });
 
 const JPEG_BYTES = new Uint8Array([0xff, 0xd8, 0xff, 0x00]);
 const CAMERA_ID = "fountain-heights";
