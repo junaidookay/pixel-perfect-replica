@@ -62,12 +62,17 @@ export function getCenterOperatingStatus(date: Date): CenterOperatingStatus {
     isOpen,
     localTime: shortTimeFormatter.format(date),
     weekday,
-    closingTime: shortTimeFormatter.format(new Date(date.getTime() + 1000 * 60 * (CLOSE_MINUTE - minuteOfDay))),
+    closingTime: shortTimeFormatter.format(
+      new Date(date.getTime() + 1000 * 60 * (CLOSE_MINUTE - minuteOfDay)),
+    ),
     nextOpeningDay: weekdays[(weekdayIndex + daysUntilOpen) % weekdays.length] ?? "Monday",
   };
 }
 
-export function getRelativeSampleAge(sampleTime: number, now: number): {
+export function getRelativeSampleAge(
+  sampleTime: number,
+  now: number,
+): {
   minutes: number;
   label: string;
   isStale: boolean;

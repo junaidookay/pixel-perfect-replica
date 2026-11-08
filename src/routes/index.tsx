@@ -25,7 +25,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Maury County Convenience Center Snapshots" },
       {
         property: "og:description",
-        content: "View demonstration snapshots and today's operating hours for Maury County convenience centers.",
+        content:
+          "View demonstration snapshots and today's operating hours for Maury County convenience centers.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

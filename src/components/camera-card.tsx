@@ -72,10 +72,7 @@ function CameraImage({ camera, compact = false }: { camera: CameraLocation; comp
 }
 
 export function CameraCard({ camera, status, mountedAt, currentTime }: CameraCardProps) {
-  const age = getRelativeSampleAge(
-    mountedAt - camera.sampleAgeMinutes * 60_000,
-    currentTime,
-  );
+  const age = getRelativeSampleAge(mountedAt - camera.sampleAgeMinutes * 60_000, currentTime);
 
   return (
     <article className="group overflow-hidden rounded-lg border border-border/80 bg-card shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-border hover:shadow-md">
@@ -141,9 +138,9 @@ export function CameraCard({ camera, status, mountedAt, currentTime }: CameraCar
         </div>
 
         <div className="flex min-h-7 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5">
             <Camera className="size-3.5 shrink-0" aria-hidden="true" />
-              Last updated: {age.label}
+            Last updated: {age.label}
           </span>
           {age.isStale && (
             <Badge className="gap-1 border-transparent bg-status-stale px-1.5 py-0.5 text-[10px] text-status-stale-foreground">
